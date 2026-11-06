@@ -1,1 +1,1 @@
-[]
+[{"id": 1, "type": "expense", "amount": 100000, "category": "food", "description": "im buy a fish", "date": "2026-11-05"}, {"id": 2, "type": "income", "amount": 500000, "category": "salary", "description": "monthly salary", "date": "2026-11-05"}, {"id": 3, "type": "income", "amount": 500000, "category": "salary", "description": "monthly salary", "date": "2026-11-05"}]
