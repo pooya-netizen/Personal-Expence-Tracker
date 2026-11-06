@@ -54,3 +54,24 @@ def add_transaction():
 
     transactions.append(transaction)
     save_transactions(transactions)
+
+
+def view_transactions():
+    transactions = load_transactions()
+    if len(transactions) == 0:
+        print("No transaction found!")
+        return
+
+    for transaction in transactions:
+        print(f"""
+        ==========================================
+        ID: {transaction["id"]}
+        Type: {transaction["type"]}
+        Amount: {transaction["amount"]:,}
+        Category: {transaction["category"]}
+        Description: {transaction["description"]}
+        Date: {transaction["date"]}
+        ==========================================
+
+        """)
+        

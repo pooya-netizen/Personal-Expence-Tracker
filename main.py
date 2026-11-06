@@ -1,4 +1,4 @@
-from transactions import add_transaction
+from transactions import add_transaction, view_transactions
 from storage import load_transactions
 
 while True:
@@ -26,7 +26,7 @@ while True:
         add_transaction()
 
     if user_message == 2:
-        print(load_transactions())
+        view_transactions()
 
     if user_message == 3:
         income = 0
