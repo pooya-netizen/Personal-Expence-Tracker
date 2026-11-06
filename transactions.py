@@ -1,10 +1,15 @@
 from datetime import datetime
-from storage import load_transactions
-from storage import save_transactions
+from storage import load_transactions, save_transactions
 
 
 def add_transaction():
-    transaction_type = input("type transaction:").lower()
+
+    transaction_type = input("type transaction:").lower().strip()
+
+    if transaction_type == "":
+        print("transaction type can't be empty")
+        return
+
     if transaction_type not in ("expense", "income"):
         print("Invalid transaction type")
         return
@@ -12,14 +17,21 @@ def add_transaction():
     try:
         amount = int(input("amount transaction:"))
     except ValueError:
-        print("amount must be a number!")
+        print("amount must be a valid number!")
         return
 
     if amount <= 0:
         print("amount must be positive")
         return
 
-    category = input("category transaction:")
+    category = (input("category transaction:")).strip()
+    if category.isdigit():
+        print("category must contain text, not numbers!")
+        return
+
+    if category == "":
+        print("category can't be empty")
+        return
 
     description = input("description:")
     date = datetime.now().date().isoformat()
@@ -42,4 +54,3 @@ def add_transaction():
 
     transactions.append(transaction)
     save_transactions(transactions)
-
