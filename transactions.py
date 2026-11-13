@@ -1,5 +1,6 @@
 from datetime import datetime
 from storage import load_transactions, save_transactions
+import math
 
 
 def add_transaction():
@@ -61,17 +62,52 @@ def view_transactions():
     if len(transactions) == 0:
         print("No transaction found!")
         return
+    current_page = 1
+    item_per_page = 5
+    total_pages = math.ceil(len(transactions) / item_per_page)
+    while True:
+        display_page(transactions, current_page, item_per_page)
 
-    for transaction in transactions:
+        print(f"""page {current_page} of {total_pages}
+            N. Next Page
+            P. Previous Page
+            E. Exit
+        """)
+
+        input_user = (input("Choose an option:").lower().strip())
+        if input_user.isdigit():
+            print("you can't enter number")
+            continue
+
+        if input_user not in ("n", "p", "e"):
+            print("input must be N or P or E")
+            continue
+
+        if input_user == "n" and total_pages > current_page:
+            current_page += 1
+        elif input_user == "n" and total_pages == current_page:
+            print("you already on the last page!")
+        elif input_user == "p" and current_page > 1:
+            current_page -= 1
+        elif input_user == "p" and current_page == 1:
+            print("you already on the first page!")
+        elif input_user == "e":
+            break
+
+
+def display_page(transactions, page, item_per_page):
+    start = (page - 1) * item_per_page
+    end = start + item_per_page
+    page_transactions = transactions[start:end]
+
+    for tr in page_transactions:
         print(f"""
         ==========================================
-        ID: {transaction["id"]}
-        Type: {transaction["type"]}
-        Amount: {transaction["amount"]:,}
-        Category: {transaction["category"]}
-        Description: {transaction["description"]}
-        Date: {transaction["date"]}
+        ID: {tr["id"]}
+        Type: {tr["type"]}
+        Amount: {tr["amount"]:,}
+        Category: {tr["category"]}
+        Description: {tr["description"]}
+        Date: {tr["date"]}
         ==========================================
-
         """)
-        
