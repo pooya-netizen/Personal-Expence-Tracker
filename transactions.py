@@ -111,3 +111,28 @@ def display_page(transactions, page, item_per_page):
         Date: {tr["date"]}
         ==========================================
         """)
+
+
+def delete_transaction():
+    transactions = load_transactions()
+    try:
+        transaction_id = int(input("Enter id transaction:"))
+    except ValueError:
+        print("id can't be char")
+        return
+
+    for tr in transactions:
+        if tr["id"] == transaction_id:
+            answer = input(
+                f"Are you Sure delete transaction with ID {tr['id']} (Y/N)").lower().strip()
+            if answer == "y":
+                transactions.remove(tr)
+                save_transactions(transactions)
+                return
+            elif answer == "n":
+                return
+            else:
+                print("Invalid input")
+                return
+
+    print("not found")
