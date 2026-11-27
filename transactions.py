@@ -5,6 +5,8 @@ import math
 
 def add_transaction():
 
+    transactions = load_transactions()
+
     transaction_type = input("type transaction:").lower().strip()
 
     if transaction_type == "":
@@ -36,8 +38,6 @@ def add_transaction():
 
     description = input("description:")
     date = datetime.now().date().isoformat()
-
-    transactions = load_transactions()
 
     if len(transactions) == 0:
         new_id = 1
@@ -136,3 +136,66 @@ def delete_transaction():
                 return
 
     print("not found")
+
+
+def edit_transaction():
+    transactions = load_transactions()
+    if len(transactions) == 0:
+        print("There are no transactions")
+        return
+    list_id = []
+
+    for tr in transactions:
+        list_id.append(tr["id"])
+
+    try:
+        transaction_id = int(input("enter transaction id: ").strip())
+        if transaction_id not in list_id:
+            print("theres no transaction with this id")
+            return
+    except ValueError:
+        print("id can't be char")
+        return
+    for transaction in transactions:
+        if transaction["id"] == transaction_id:
+            print(transaction)
+            print("-" * 10)
+            type_info = input(
+                "what kind of information you want to change?").strip().lower()
+            if type_info == "amount":
+                try:
+                    new_value = int(input("enter new value:").strip())
+                    if new_value <= 0:
+                        print("amount must be positive")
+                        return
+                    transaction[type_info] = new_value
+                    save_transactions(transactions)
+                    return
+                except ValueError:
+                    print("value is not valid")
+                    return
+
+            elif type_info in ("type", "category", "description"):
+                new_value = input("enter new value:").strip()
+
+                if type_info == "type":
+                    if new_value.lower() not in ("income", "expense"):
+                        print("type must be «income» or «expense»")
+                        return
+                    else:
+                        new_value = new_value.lower()
+
+                if type_info in ("category", "description") and len(new_value) == 0:
+                    print("can't be empty")
+                    return
+
+                transaction[type_info] = new_value
+                save_transactions(transactions)
+                return
+
+            elif type_info not in ("type", "category", "description", "amount", "id", "date"):
+                print("the type is not valid")
+                return
+            elif type_info in ("id", "date"):
+                print("you can't change it")
+                return

@@ -1,4 +1,4 @@
-from transactions import add_transaction, view_transactions, delete_transaction
+from transactions import add_transaction, view_transactions, delete_transaction, edit_transaction
 from storage import load_transactions
 
 while True:
@@ -10,7 +10,8 @@ while True:
     3. Financial Summary
     4. Search Transactions
     5. Delete Transaction
-    6. Exit
+    6. Edit Transaction
+    7. Exit
     """)
     try:
         user_message = int(input("Choose an option:"))
@@ -19,8 +20,8 @@ while True:
         print("input must be number(ex: 1 - 2 - 3 - 4 - 5)")
         continue
 
-    if user_message not in (1, 2, 3, 4, 5):
-        print("number must be (1 or 2 or 3 or 4 or 5)")
+    if user_message not in (1, 2, 3, 4, 5, 6):
+        print("number must be (1 or 2 or 3 or 4 or 5 or 6)")
         continue
 
     if user_message == 1:
@@ -58,4 +59,7 @@ while True:
         delete_transaction()
 
     if user_message == 6:
+        edit_transaction()
+
+    if user_message == 7:
         break
